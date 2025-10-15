@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Buddy - Custom Cursor Demo</title>
+    <link rel="stylesheet" href="cursor-styles.css">
+    <style>
+        /* Demo-specific styles */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 60px;
+            color: white;
+        }
+
+        .demo-header h1 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .demo-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .demo-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .demo-section h2 {
+            font-size: 2rem;
+            margin-bottom: 24px;
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .demo-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #3b82f6);
+        }
+
+        .demo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .demo-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .demo-card p {
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            margin-right: 12px;
+            margin-bottom: 12px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .interactive-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .link-demo {
+            color: #6366f1;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .link-demo:hover {
+            background: rgba(99, 102, 241, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feature-list li::before {
+            content: '✨';
+            font-size: 16px;
+        }
+
+        .cursor-info {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .cursor-info h4 {
+            color: #0369a1;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .cursor-info ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #075985;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #6366f1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .demo-header h1 {
+                font-size: 2rem;
+            }
+            
+            .demo-container {
+                padding: 20px 16px;
+            }
+            
+            .demo-section {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <header class="demo-header">
+            <h1>Study Buddy Cursor System</h1>
+            <p>Interactive, modern cursor designs perfect for collaborative learning platforms. Experience smooth animations, hover effects, and gamification elements.</p>
+        </header>
+
+        <section class="demo-section">
+            <h2>🎯 Interactive Elements</h2>
+            <p>Hover over these elements to see the cursor effects in action:</p>
+            
+            <div class="interactive-demo">
+                <button class="btn">Primary Button</button>
+                <button class="btn btn-secondary">Secondary Button</button>
+                <button class="btn btn-warning">Warning Button</button>
+                <button class="btn btn-danger">Danger Button</button>
+            </div>
+
+            <div class="interactive-demo">
+                <a href="#" class="link-demo">Study Materials</a>
+                <a href="#" class="link-demo">Find Study Buddy</a>
+                <a href="#" class="link-demo">Progress Tracker</a>
+                <a href="#" class="link-demo">Achievements</a>
+            </div>
+
+            <div class="demo-grid">
+                <div class="demo-card hoverable">
+                    <h3>📚 Math Study Group</h3>
+                    <p>Join our advanced calculus study group. Perfect for students preparing for final exams.</p>
+                    <button class="btn">Join Group</button>
+                </div>
+
+                <div class="demo-card hoverable">
+                    <h3>🧪 Chemistry Lab Session</h3>
+                    <p>Virtual chemistry lab with interactive experiments and real-time collaboration.</p>
+                    <button class="btn btn-secondary">Book Session</button>
+                </div>
+
+                <div class="demo-card hoverable">
+                    <h3>💻 Programming Workshop</h3>
+                    <p>Learn React and Node.js with hands-on projects and peer code reviews.</p>
+                    <button class="btn btn-warning">Register Now</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo-section">
+            <h2>🎨 Cursor Types</h2>
+            
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <h3>Base Cursor</h3>
+                    <p>Clean, minimal design with a dot and ring. Perfect for professional interfaces.</p>
+                    <div class="cursor-info">
+                        <h4>Features:</h4>
+                        <ul>
+                            <li>Smooth hover animations</li>
+                            <li>Scale effects on interaction</li>
+                            <li>Professional appearance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <h3>Animated Cursor</h3>
+                    <p>Dynamic cursor with trailing effects and glowing animations for engaging interactions.</p>
+                    <div class="cursor-info">
+                        <h4>Features:</h4>
+                        <ul>
+                            <li>Trailing particle effects</li>
+                            <li>Enhanced glow on hover</li>
+                            <li>Smooth motion blur</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <h3>Playful Cursor</h3>
+                    <p>Fun pencil design with sparkles, perfect for student-friendly interfaces.</p>
+                    <div class="cursor-info">
+                        <h4>Features:</h4>
+                        <ul>
+                            <li>Animated pencil icon</li>
+                            <li>Twinkling sparkles</li>
+                            <li>Bounce effects on hover</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="demo-card">
+                    <h3>Gamification Cursor</h3>
+                    <p>Achievement badge cursor with floating points, ideal for gamified learning experiences.</p>
+                    <div class="cursor-info">
+                        <h4>Features:</h4>
+                        <ul>
+                            <li>Star achievement badge</li>
+                            <li>Floating point animations</li>
+                            <li>Click point rewards</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo-section">
+            <h2>📊 Study Buddy Features</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">1,247</div>
+                    <div class="stat-label">Active Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">89</div>
+                    <div class="stat-label">Study Groups</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2,156</div>
+                    <div class="stat-label">Study Sessions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4.9★</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+            </div>
+
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <h3>🤝 Buddy Matching</h3>
+                    <p>AI-powered matching based on subjects, availability, and study style preferences.</p>
+                    <ul class="feature-list">
+                        <li>Smart compatibility algorithm</li>
+                        <li>Subject-based filtering</li>
+                        <li>Availability synchronization</li>
+                        <li>Study style matching</li>
+                    </ul>
+                </div>
+
+                <div class="demo-card">
+                    <h3>📈 Progress Tracking</h3>
+                    <p>Comprehensive analytics and goal tracking to keep students motivated and on track.</p>
+                    <ul class="feature-list">
+                        <li>Daily/weekly/monthly goals</li>
+                        <li>Streak tracking</li>
+                        <li>Subject progress graphs</li>
+                        <li>Personalized suggestions</li>
+                    </ul>
+                </div>
+
+                <div class="demo-card">
+                    <h3>🎮 Gamification</h3>
+                    <p>Points, badges, and achievements to make learning fun and engaging.</p>
+                    <ul class="feature-list">
+                        <li>Points for participation</li>
+                        <li>Unlockable achievements</li>
+                        <li>Leaderboards</li>
+                        <li>Weekly challenges</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo-section">
+            <h2>🚀 Getting Started</h2>
+            <p>Ready to integrate these cursors into your Study Buddy platform? Here's what you need to do:</p>
+            
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <h3>1. Include Files</h3>
+                    <p>Add the cursor files to your project:</p>
+                    <ul class="feature-list">
+                        <li>cursor-styles.css</li>
+                        <li>cursor.js</li>
+                        <li>SVG cursor files</li>
+                    </ul>
+                </div>
+
+                <div class="demo-card">
+                    <h3>2. Initialize</h3>
+                    <p>The cursor system auto-initializes when the page loads. Customize options:</p>
+                    <ul class="feature-list">
+                        <li>Choose cursor type</li>
+                        <li>Enable/disable effects</li>
+                        <li>Adjust animation speed</li>
+                    </ul>
+                </div>
+
+                <div class="demo-card">
+                    <h3>3. Customize</h3>
+                    <p>Modify colors, animations, and behaviors to match your brand:</p>
+                    <ul class="feature-list">
+                        <li>CSS custom properties</li>
+                        <li>SVG color modifications</li>
+                        <li>Animation timing adjustments</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Load cursor system -->
+    <script src="cursor.js"></script>
+    
+    <!-- Demo interactions -->
+    <script>
+        // Add some demo interactions
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add click handlers for demo buttons
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Create a temporary notification
+                    const notification = document.createElement('div');
+                    notification.style.cssText = `
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        background: linear-gradient(135deg, #10b981, #059669);
+                        color: white;
+                        padding: 16px 24px;
+                        border-radius: 12px;
+                        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+                        z-index: 10000;
+                        font-weight: 600;
+                        animation: slideIn 0.3s ease-out;
+                    `;
+                    notification.textContent = 'Demo interaction triggered!';
+                    
+                    document.body.appendChild(notification);
+                    
+                    setTimeout(() => {
+                        notification.style.animation = 'slideOut 0.3s ease-in';
+                        setTimeout(() => notification.remove(), 300);
+                    }, 2000);
+                });
+            });
+            
+            // Add CSS animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
+
+
+

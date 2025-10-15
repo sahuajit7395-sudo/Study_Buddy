@@ -1,0 +1,291 @@
+/* Study Buddy Custom Cursor Styles */
+
+:root {
+  /* Cursor color palette matching Study Buddy theme */
+  --cursor-primary: #6366f1;
+  --cursor-secondary: #8b5cf6;
+  --cursor-accent: #3b82f6;
+  --cursor-gold: #fbbf24;
+  --cursor-success: #10b981;
+  --cursor-warning: #f59e0b;
+  
+  /* Animation timings */
+  --cursor-transition: 0.2s ease-out;
+  --cursor-bounce: 0.18s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --cursor-glow: 0.25s ease-out;
+}
+
+/* Hide default cursor */
+* {
+  cursor: none !important;
+}
+
+/* Base cursor container */
+.cursor-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+}
+
+/* Cursor elements */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: transform var(--cursor-transition);
+}
+
+/* Base Cursor Styles */
+.cursor-base {
+  width: 24px;
+  height: 24px;
+}
+
+.cursor-base .cursor-base {
+  transition: all var(--cursor-transition);
+}
+
+.cursor-base .cursor-hover {
+  display: none;
+}
+
+.cursor-base .cursor-active {
+  display: none;
+}
+
+/* Animated Cursor Styles */
+.cursor-animated {
+  width: 32px;
+  height: 32px;
+}
+
+.cursor-animated .cursor-main {
+  transition: all var(--cursor-transition);
+}
+
+.cursor-animated .cursor-trail circle {
+  animation: trailFade 0.8s ease-out infinite;
+}
+
+.cursor-animated .cursor-hover {
+  display: none;
+}
+
+/* Playful Cursor Styles */
+.cursor-playful {
+  width: 28px;
+  height: 28px;
+}
+
+.cursor-playful .cursor-pencil {
+  transition: transform var(--cursor-bounce);
+}
+
+.cursor-playful .cursor-sparkles circle {
+  animation: sparkleTwinkle 2s ease-in-out infinite;
+}
+
+.cursor-playful .cursor-hover {
+  display: none;
+}
+
+/* Gamification Cursor Styles */
+.cursor-gamification {
+  width: 32px;
+  height: 32px;
+}
+
+.cursor-gamification .cursor-badge {
+  transition: transform var(--cursor-transition);
+}
+
+.cursor-gamification .cursor-points circle {
+  animation: pointFloat 2s ease-in-out infinite;
+}
+
+.cursor-gamification .cursor-hover {
+  display: none;
+}
+
+.cursor-gamification .cursor-active {
+  display: none;
+}
+
+/* Hover States */
+.hoverable:hover ~ .cursor-container .cursor-base .cursor-base,
+.hoverable:hover ~ .cursor-container .cursor-base .cursor-hover {
+  display: none;
+}
+
+.hoverable:hover ~ .cursor-container .cursor-base .cursor-hover {
+  display: block;
+}
+
+.hoverable:hover ~ .cursor-container .cursor-animated .cursor-main {
+  display: none;
+}
+
+.hoverable:hover ~ .cursor-container .cursor-animated .cursor-hover {
+  display: block;
+}
+
+.hoverable:hover ~ .cursor-container .cursor-playful .cursor-pencil {
+  transform: rotate(45deg) translate(0, -2px) scale(1.1);
+}
+
+.hoverable:hover ~ .cursor-container .cursor-playful .cursor-hover {
+  display: block;
+}
+
+.hoverable:hover ~ .cursor-container .cursor-gamification .cursor-badge {
+  transform: translate(16px, 16px) scale(1.15);
+}
+
+.hoverable:hover ~ .cursor-container .cursor-gamification .cursor-hover {
+  display: block;
+}
+
+/* Active/Pressed States */
+.hoverable:active ~ .cursor-container .cursor-base .cursor-active {
+  display: block;
+}
+
+.hoverable:active ~ .cursor-container .cursor-base .cursor-base,
+.hoverable:active ~ .cursor-container .cursor-base .cursor-hover {
+  display: none;
+}
+
+.hoverable:active ~ .cursor-container .cursor-gamification .cursor-active {
+  display: block;
+}
+
+.hoverable:active ~ .cursor-container .cursor-gamification .cursor-badge,
+.hoverable:active ~ .cursor-container .cursor-gamification .cursor-hover {
+  display: none;
+}
+
+/* Button hover effects */
+.btn:hover ~ .cursor-container .cursor {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.btn:active ~ .cursor-container .cursor {
+  transform: translate(-50%, -50%) scale(0.9);
+}
+
+/* Link hover effects */
+a:hover ~ .cursor-container .cursor-playful .cursor-pencil {
+  transform: rotate(45deg) translate(0, -3px) scale(1.2);
+}
+
+/* Card hover effects */
+.card:hover ~ .cursor-container .cursor-animated .cursor-main {
+  transform: scale(1.1);
+}
+
+/* Animations */
+@keyframes trailFade {
+  0% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.8); }
+  100% { opacity: 0; transform: scale(0.5); }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.2); }
+}
+
+@keyframes pointFloat {
+  0%, 100% { transform: translateY(0px); opacity: 0.8; }
+  50% { transform: translateY(-3px); opacity: 0.4; }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 5px var(--cursor-primary)); }
+  50% { filter: brightness(1.2) drop-shadow(0 0 15px var(--cursor-secondary)); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .cursor {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .cursor-animated {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .cursor-playful {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .cursor-gamification {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cursor-primary: #8b5cf6;
+    --cursor-secondary: #a855f7;
+    --cursor-accent: #6366f1;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .cursor * {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .cursor-animated .cursor-trail circle {
+    animation: none;
+  }
+  
+  .cursor-playful .cursor-sparkles circle {
+    animation: none;
+  }
+  
+  .cursor-gamification .cursor-points circle {
+    animation: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .cursor {
+    filter: contrast(2) brightness(1.5);
+  }
+}
+
+/* Focus states for accessibility */
+.hoverable:focus-visible ~ .cursor-container .cursor {
+  outline: 2px solid var(--cursor-primary);
+  outline-offset: 4px;
+}
+
+
+

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="badgeGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="pointGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- Gradient for star -->
+    <linearGradient id="starGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Floating points/coins (animated) -->
+  <g class="cursor-points">
+    <circle cx="24" cy="8" r="2" fill="#10b981" opacity="0.8" filter="url(#pointGlow)">
+      <animate attributeName="cy" values="8;6;8" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0.4;0.8" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="8" cy="24" r="1.5" fill="#f59e0b" opacity="0.7" filter="url(#pointGlow)">
+      <animate attributeName="cy" values="24;22;24" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0.3;0.7" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="26" cy="26" r="1.2" fill="#8b5cf6" opacity="0.6" filter="url(#pointGlow)">
+      <animate attributeName="cy" values="26;24;26" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0.2;0.6" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Achievement badge -->
+  <g class="cursor-badge" transform="translate(16,16)">
+    <!-- Badge background -->
+    <circle cx="0" cy="0" r="12" fill="#6366f1" opacity="0.9" filter="url(#badgeGlow)"/>
+    <!-- Star icon -->
+    <g transform="scale(0.6)">
+      <polygon points="0,-8 -2.5,-2.5 -8,-2.5 -4,1 -6.5,6.5 0,3 6.5,6.5 4,1 8,-2.5 2.5,-2.5" 
+               fill="url(#starGradient)" opacity="0.9"/>
+    </g>
+  </g>
+  
+  <!-- Hover state (hidden by default) -->
+  <g class="cursor-hover" style="display: none;">
+    <!-- Enhanced floating points -->
+    <circle cx="24" cy="8" r="2.5" fill="#10b981" opacity="1" filter="url(#pointGlow)">
+      <animate attributeName="cy" values="8;5;8" dur="1.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0.5;1" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="8" cy="24" r="2" fill="#f59e0b" opacity="0.9" filter="url(#pointGlow)">
+      <animate attributeName="cy" values="24;21;24" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="26" cy="26" r="1.8" fill="#8b5cf6" opacity="0.8" filter="url(#pointGlow)">
+      <animate attributeName="cy" values="26;23;26" dur="1.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0.3;0.8" dur="1.3s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Enhanced badge with glow -->
+    <g transform="translate(16,16) scale(1.1)">
+      <circle cx="0" cy="0" r="13" fill="#8b5cf6" opacity="1" filter="url(#badgeGlow)"/>
+      <g transform="scale(0.7)">
+        <polygon points="0,-8 -2.5,-2.5 -8,-2.5 -4,1 -6.5,6.5 0,3 6.5,6.5 4,1 8,-2.5 2.5,-2.5" 
+                 fill="url(#starGradient)" opacity="1"/>
+      </g>
+    </g>
+  </g>
+  
+  <!-- Active state (hidden by default) -->
+  <g class="cursor-active" style="display: none;">
+    <!-- Pulsing points -->
+    <circle cx="24" cy="8" r="3" fill="#10b981" opacity="1" filter="url(#pointGlow)">
+      <animate attributeName="r" values="3;2;3" dur="0.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="8" cy="24" r="2.5" fill="#f59e0b" opacity="1" filter="url(#pointGlow)">
+      <animate attributeName="r" values="2.5;1.5;2.5" dur="0.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="26" cy="26" r="2" fill="#8b5cf6" opacity="1" filter="url(#pointGlow)">
+      <animate attributeName="r" values="2;1.2;2" dur="0.4s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Contracted badge -->
+    <g transform="translate(16,16) scale(0.9)">
+      <circle cx="0" cy="0" r="12" fill="#a855f7" opacity="1" filter="url(#badgeGlow)"/>
+      <g transform="scale(0.6)">
+        <polygon points="0,-8 -2.5,-2.5 -8,-2.5 -4,1 -6.5,6.5 0,3 6.5,6.5 4,1 8,-2.5 2.5,-2.5" 
+                 fill="url(#starGradient)" opacity="1"/>
+      </g>
+    </g>
+  </g>
+</svg>
+
+
+
